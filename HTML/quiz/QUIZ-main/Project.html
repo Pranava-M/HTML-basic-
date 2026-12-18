@@ -2352,11 +2352,11 @@
             // Calculate results
             let correct = 0;
             let incorrect = 0;
-            let unanswered = 0;
+            let unansweredCount = 0;
             
             userAnswers.forEach((answer, index) => {
                 if (answer === 0) {
-                    unanswered++;
+                    unansweredCount++;
                 } else if (answer === questionsDB[currentSubject][index].answer) {
                     correct++;
                 } else {
@@ -2370,10 +2370,10 @@
             percentage.textContent = `${scorePercentage}%`;
             correctAnswers.textContent = correct;
             incorrectAnswers.textContent = incorrect;
-            unanswered.textContent = unanswered;
+            unanswered.textContent = unansweredCount;
             
             // Generate results chart
-            generateResultsChart(correct, incorrect, unanswered);
+            generateResultsChart(correct, incorrect, unansweredCount);
             
             // Generate review
             generateReview();
@@ -2385,6 +2385,11 @@
         
         // Generate results chart
         function generateResultsChart(correct, incorrect, unanswered) {
+            // Chart.js comes from a CDN. Without it (offline, or a blocked network) the results
+            // should still show, just without the chart.
+            if (typeof Chart === 'undefined') {
+                return;
+            }
             // Destroy existing chart if it exists
             if (resultsChart) {
                 resultsChart.destroy();
