@@ -6,7 +6,7 @@ no frameworks.
 | Project | Description |
 | --- | --- |
 | [Resume Builder](HTML/resume%20builder%200.1/Resume-Builder-main) | Build a resume section by section — personal details, summary, experience, education, skills, projects and certifications — with a live preview as you type. |
-| [EduQuiz Pro](HTML/quiz/QUIZ-main) | A browser quiz platform for school, college and faculty subjects, with a timer, answer review, score breakdown and leaderboard. The question bank is placeholder text for now, ready to be filled with real questions. |
+| [EduQuiz Pro](HTML/quiz/QUIZ-main) | A browser quiz platform for school, college and faculty subjects, with a timer, answer review, score breakdown and leaderboard. It has 10 questions for each of its 21 subjects, kept in [questions.js](HTML/quiz/QUIZ-main/questions.js). |
 
 ## Running them
 

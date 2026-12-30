@@ -1943,6 +1943,8 @@
         </div>
     </footer>
 
+    <!-- Defines questionsDB, the question bank -->
+    <script src="questions.js"></script>
     <script>
         // DOM Elements
         const userTypeBtns = document.querySelectorAll('.user-type-btn');
@@ -1991,54 +1993,6 @@
         let startTime;
         let resultsChart = null;
         let quizData = {};
-        
-        // Questions database with more subjects and questions
-        const questionsDB = {
-            // School subjects
-            "social": generateSubjectQuestions("Social Studies", 10),
-            "biology": generateSubjectQuestions("Biology", 10),
-            "maths": generateSubjectQuestions("Mathematics", 10),
-            "chemistry": generateSubjectQuestions("Chemistry", 10),
-            "physics": generateSubjectQuestions("Physics", 10),
-            "english": generateSubjectQuestions("English", 10),
-            "history": generateSubjectQuestions("History", 10),
-            "geology": generateSubjectQuestions("Geology", 10),
-            "computer": generateSubjectQuestions("Computer Science", 10),
-            "geography": generateSubjectQuestions("Geography", 10),
-            
-            // College subjects
-            "advanced-maths": generateSubjectQuestions("Advanced Maths", 10),
-            "english-lit": generateSubjectQuestions("English Literature", 10),
-            "python": generateSubjectQuestions("Python Programming", 10),
-            "java": generateSubjectQuestions("Java Programming", 10),
-            "dsa": generateSubjectQuestions("Data Structures", 10),
-            
-            // Faculty subjects
-            "education-theory": generateSubjectQuestions("Education Theory", 10),
-            "pedagogy": generateSubjectQuestions("Pedagogy", 10),
-            "curriculum-dev": generateSubjectQuestions("Curriculum Development", 10),
-            "assessment": generateSubjectQuestions("Assessment Strategies", 10),
-            "ed-tech": generateSubjectQuestions("Educational Technology", 10),
-            "leadership": generateSubjectQuestions("Academic Leadership", 10)
-        };
-        
-        // Generate sample questions for a subject
-        function generateSubjectQuestions(subjectName, count) {
-            const questions = [];
-            for (let i = 1; i <= count; i++) {
-                questions.push({
-                    question: `${subjectName} Question ${i}`,
-                    options: [
-                        `Option A for Q${i}`,
-                        `Option B for Q${i}`,
-                        `Option C for Q${i}`,
-                        `Option D for Q${i}`
-                    ],
-                    answer: Math.floor(Math.random() * 4) + 1
-                });
-            }
-            return questions;
-        }
         
         // Initialize the app
         function initApp() {
