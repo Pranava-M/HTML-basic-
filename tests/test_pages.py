@@ -66,6 +66,7 @@ def test_choosing_every_correct_answer_scores_full_marks(page):
     page.goto(QUIZ.as_uri())
     page.click('.subject-card[data-subject="maths"]', force=True)
     page.wait_for_selector("#question-text", state="visible")
+    page.wait_for_function("document.querySelector('#question-text').innerText === questionsDB.maths[0].question")
     for answer in page.evaluate("questionsDB.maths.map(q => q.answer)"):
         page.click(f'#options-container .option[data-option="{answer}"]', force=True)
         if page.is_enabled("#next-btn"):
